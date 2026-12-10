@@ -1,0 +1,16 @@
+name: service-crashed
+description: Superseded in F2/P6 by ServiceManager's explicit restart policy in config/services/*.yaml (kept disabled).
+trigger:
+  type: service_down
+  match: {}
+conditions: []
+actions:
+  - notify:
+      message: "Superseded by ServiceManager restart policy"
+      level: info
+verify: []
+safety:
+  cooldown_seconds: 120
+  max_per_hour: 5
+  require_confirmation: false
+mode: "off"

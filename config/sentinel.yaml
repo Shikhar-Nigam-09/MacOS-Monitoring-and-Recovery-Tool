@@ -1,0 +1,118 @@
+# Sentinel global configuration (defaults)
+
+data_dir: "~/Library/Application Support/Sentinel"
+config_dir: "~/.config/sentinel"
+log_dir: "~/Library/Logs/Sentinel"
+log_level: "INFO"
+
+ring_buffer:
+  window_seconds: 300
+  flush_interval_seconds: 120
+  post_trigger_seconds: 30
+  max_entries: 600
+
+daemon:
+  tick_interval_seconds: 1.0
+  worker_pool_size: 4
+  writer_flush_seconds: 2.0
+  writer_batch_size: 50
+  self_health_interval_seconds: 10
+  stop_grace_seconds: 5.0
+  backoff_base_seconds: 5.0
+  backoff_max_seconds: 300.0
+
+api:
+  enabled: true
+  host: "127.0.0.1"
+  port: 8765
+
+retention:
+  raw_days: 3
+  aggregate_days: 90
+  max_db_mb: 300.0
+
+service:
+  label: "com.sentinel.daemon"
+  nice: 5
+  throttle_interval: 30
+  low_priority_io: true
+
+detection:
+  disk_low_warning_free_pct: 10.0
+  disk_low_critical_free_pct: 5.0
+  open_consecutive: 3
+  resolve_consecutive: 12
+
+incidents:
+  cooldown_seconds: 1800
+  capture_window_seconds: 30
+  max_bundle_mb: 5.0
+  bundle_retention_days: 30
+  max_total_bundles_mb: 500.0
+
+healing:
+  enabled: true
+  runbooks_dir: "config/runbooks"
+  scripts_dir: "config/scripts"
+  terminable_processes: []
+  allowed_cache_roots:
+    - "~/Library/Developer/Xcode/DerivedData"
+    - "~/Library/Logs"
+  logs_min_age_days: 30
+  step_timeout_seconds: 30
+
+services:
+  services_dir: "config/services"
+  check_interval_seconds: 10
+  max_log_mb: 5.0
+  log_backups: 3
+
+collectors:
+  cpu_mem:
+    enabled: true
+    interval_seconds: 5
+    timeout_seconds: 5
+  processes:
+    enabled: true
+    interval_seconds: 10
+    timeout_seconds: 5
+    options:
+      top_n: 10
+  disk:
+    enabled: true
+    interval_seconds: 30
+    timeout_seconds: 5
+    options:
+      include_disk_images: false
+      exclude_volumes:
+        - Preboot
+        - Update
+        - xarts
+        - iSCPreboot
+        - Hardware
+        - Recovery
+  network_probe:
+    enabled: true
+    interval_seconds: 30
+    timeout_seconds: 5
+    options:
+      ping_target: "1.1.1.1"
+      dns_host: "example.com"
+  ports:
+    enabled: true
+    interval_seconds: 15
+    timeout_seconds: 5
+  docker:
+    enabled: true
+    interval_seconds: 15
+    timeout_seconds: 5
+  journal_tail:
+    enabled: true
+    interval_seconds: 60
+    timeout_seconds: 5
+    options:
+      lines: 20
+  battery_temp:
+    enabled: true
+    interval_seconds: 30
+    timeout_seconds: 5

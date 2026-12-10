@@ -1,0 +1,30 @@
+name: low-disk
+description: Reclaim disk space from developer caches (npm, Homebrew, Xcode DerivedData, old Logs) and report Docker usage without touching Downloads or user data.
+trigger:
+  type: rule
+  match:
+    rule: disk_low
+    severities: [warning, critical]
+conditions: []
+actions:
+  - tool_cleanup:
+      tool: npm
+  - tool_cleanup:
+      tool: brew
+  - clear_cache_dir:
+      path: "~/Library/Developer/Xcode/DerivedData"
+      min_age_days: 0
+  - clear_cache_dir:
+      path: "~/Library/Logs"
+      min_age_days: 30
+  - docker_prune:
+      dry_run: true
+verify:
+  - free_space_increased:
+      path: "/"
+      min_bytes: 1
+safety:
+  cooldown_seconds: 1800
+  max_per_hour: 2
+  require_confirmation: false
+mode: shadow

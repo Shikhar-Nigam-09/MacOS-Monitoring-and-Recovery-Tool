@@ -1,0 +1,25 @@
+name: memory-hog
+description: Renice (and at critical severity, terminate if allowlisted) the top non-protected RSS consumer during memory pressure.
+trigger:
+  type: rule
+  match:
+    rule: memory_pressure
+    severities: [warning, critical]
+conditions: []
+actions:
+  - renice_process:
+      target: top_rss
+      nice: 10
+  - kill_process:
+      target: top_rss
+      grace_seconds: 5
+      then: KILL
+      only_severity: critical
+verify:
+  - pressure_level:
+      allowed: [normal]
+safety:
+  cooldown_seconds: 300
+  max_per_hour: 3
+  require_confirmation: false
+mode: shadow

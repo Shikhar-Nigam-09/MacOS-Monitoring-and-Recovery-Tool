@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sentinel</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">S</span>
+      <span class="brand-name">Sentinel</span>
+      <span id="conn-badge" class="badge badge-warn">connecting</span>
+    </div>
+    <nav class="nav" aria-label="Main">
+      <a href="#overview" data-route="overview" class="nav-link">Overview</a>
+      <a href="#incidents" data-route="incidents" class="nav-link">Incidents</a>
+      <a href="#services" data-route="services" class="nav-link">Services</a>
+      <a href="#runbooks" data-route="runbooks" class="nav-link">Runbooks</a>
+      <a href="#health" data-route="health" class="nav-link">Health</a>
+    </nav>
+  </header>
+
+  <main id="app-root" class="container">
+    <p class="muted">Loading Sentinel dashboard...</p>
+  </main>
+
+  <script src="/static/vendor/chart.umd.min.js" defer></script>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

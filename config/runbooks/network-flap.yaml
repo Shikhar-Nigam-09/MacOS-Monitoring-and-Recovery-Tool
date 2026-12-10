@@ -1,0 +1,20 @@
+name: network-flap
+description: Diagnose gateway vs DNS vs upstream connectivity on network_down without restarting network services.
+trigger:
+  type: rule
+  match:
+    rule: network_down
+    severities: [warning, critical]
+conditions: []
+actions:
+  - analysis:
+      kind: network
+  - notify:
+      message: "Network connectivity degraded; diagnostic recorded (no network restart performed)."
+      level: warning
+verify: []
+safety:
+  cooldown_seconds: 300
+  max_per_hour: 6
+  require_confirmation: false
+mode: shadow

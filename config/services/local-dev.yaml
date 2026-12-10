@@ -1,0 +1,17 @@
+project: local-dev
+services:
+  - name: mongod
+    managed: false
+    health:
+      type: tcp
+      host: 127.0.0.1
+      port: 27017
+      timeout: 1.5
+
+  - name: redis
+    managed: false
+    health:
+      type: tcp
+      host: 127.0.0.1
+      port: 6379
+      timeout: 1.5

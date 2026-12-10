@@ -1,0 +1,30 @@
+project: demo
+services:
+  - name: db
+    start: ".venv/bin/python scripts/demo/db.py"
+    health:
+      type: tcp
+      host: 127.0.0.1
+      port: 18432
+      timeout: 2.0
+    restart:
+      policy: on_failure
+      max_retries: 2
+      backoff_seconds: [1, 2]
+    startup_grace_seconds: 10
+    managed: true
+
+  - name: backend
+    start: ".venv/bin/python scripts/demo/backend.py"
+    depends_on: [db]
+    health:
+      type: http
+      url: "http://127.0.0.1:18400/health"
+      expect_status: 200
+      timeout: 2.0
+    restart:
+      policy: on_failure
+      max_retries: 2
+      backoff_seconds: [1, 2]
+    startup_grace_seconds: 10
+    managed: true

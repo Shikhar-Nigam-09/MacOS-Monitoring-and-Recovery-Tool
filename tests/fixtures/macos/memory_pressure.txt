@@ -1,0 +1,4 @@
+Pageins: 275793561
+Pageouts: 4326747
+
+System-wide memory free percentage: 39%

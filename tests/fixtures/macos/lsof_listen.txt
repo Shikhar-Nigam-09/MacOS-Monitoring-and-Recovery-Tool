@@ -1,0 +1,5 @@
+COMMAND     PID   USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME
+rapportd    581 devuser  10u  IPv4 0x7e06057d1f77b64d      0t0  TCP *:51015 (LISTEN)
+rapportd    581 devuser  11u  IPv6 0xbf917797e8c6aa4c      0t0  TCP *:51015 (LISTEN)
+ControlCe   651 devuser   8u  IPv4 0x3d06078a6a95eb68      0t0  TCP *:7000 (LISTEN)
+ControlCe   651 devuser   9u  IPv6 0x37e5dc1df071eaaf      0t0  TCP *:7000 (LISTEN)

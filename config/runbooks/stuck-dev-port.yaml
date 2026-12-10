@@ -1,0 +1,21 @@
+name: stuck-dev-port
+description: Identify and optionally terminate a stale non-protected process holding a local TCP port (refuses macOS ControlCenter on ports 5000/7000).
+trigger:
+  type: manual
+  match:
+    ports: [3000, 3999, 5000, 8000, 8080]
+conditions: []
+actions:
+  - kill_process:
+      target: port_owner
+      port: "{{trigger.port}}"
+      grace_seconds: 5
+      then: KILL
+verify:
+  - port_free:
+      port: "{{trigger.port}}"
+safety:
+  cooldown_seconds: 60
+  max_per_hour: 5
+  require_confirmation: true
+mode: shadow
