@@ -1,6 +1,6 @@
-# Sentinel
+# macOS Monitoring and Recovery Tool
 
-**Sentinel** is a macOS-first personal SRE and "flight recorder" for your workstation. It runs as a lightweight `launchd` background service to continuously observe system and project health, retain a secret-redacted 5-minute rolling flight recorder, detect anomalies via deterministic rules and robust MAD baselines, capture diagnostic incident bundles with 7-section postmortems, and safely execute allowlisted self-healing runbooks.
+**macOS Monitoring and Recovery Tool** is a macOS-first personal SRE and "flight recorder" for your workstation. It runs as a lightweight `launchd` background service to continuously observe system and project health, retain a secret-redacted 5-minute rolling flight recorder, detect anomalies via deterministic rules and robust MAD baselines, capture diagnostic incident bundles with 7-section postmortems, and safely execute allowlisted self-healing runbooks.
 
 ---
 
@@ -29,6 +29,37 @@ Collectors (Python + Bash 3.2) ──▶ RingBuffer (300s, ingestion-redacted)
 - **Safe Self-Healing Runbooks:** YAML runbooks (`shadow` mode by default), allowlisted actions only (`shell=False`, no `sudo`), protected system process list, PID reuse checks, rate limits, 2-failure circuit breaker, and persistent `healing.paused` kill switch.
 - **Project Service Manager:** Dependency-ordered `up`/`down`/`restart`, 4 health check types (`tcp`, `http`, `process`, `command`), detached process-group management, log rotation, and `service_down` incidents.
 - **Local API & macOS GUI:** Token + `HttpOnly; SameSite=Strict` cookie + CSRF-protected FastAPI server (`127.0.0.1:8765`), zero-build Chart.js dashboard, `pywebview` native window, and Dock-hidden `rumps` menu bar app.
+
+---
+
+## Dashboard Walkthrough
+
+The local web and native dashboard provides five sequential views across the top navigation bar (`Overview` → `Incidents` → `Services` → `Runbooks` → `Health`):
+
+### 1. Overview
+Displays live daemon status (PID, CPU, RSS), memory pressure, open incidents, and managed service counts alongside real-time telemetry panels (`CPU Total (%)`, `Swap-out Rate (B/s)`, `Primary Disk Free (%)`, `Network Latency (ms)`), `Top Processes`, and `Recent Incidents`.
+
+![Overview Dashboard](docs/screenshots/01-overview.jpg)
+
+### 2. Incidents
+Lists captured and resolved incidents with `Severity` and `Status` filters, timestamps, and diagnostic titles covering both static rule triggers and MAD baseline anomaly detections.
+
+![Incidents Dashboard](docs/screenshots/02-incidents.jpg)
+
+### 3. Services
+Monitors managed project services (`Start`, `Stop`, `Restart`, `Logs`) and watch-only dependencies (`Logs`), with PID tracking, restart counts, error reporting, and an inline log inspection pane.
+
+![Services Dashboard](docs/screenshots/03-services.png)
+
+### 4. Runbooks & Self-Healing
+Provides global healing controls (`Pause Healing` kill switch), runbook status (`shadow` / `off`), interactive `Plan` (dry-run) and `Run` actions, and a chronological `Audit Log` of executed, shadow-simulated, skipped, and refused actions.
+
+![Runbooks Dashboard](docs/screenshots/04-runbooks.jpg)
+
+### 5. Self-Health
+Reports internal collector intervals, failure counts, and last errors across all 9 telemetry collectors, alongside learned `Baselines` statistics (enabled state, buckets, samples) and the 8 active `Detection Rules`.
+
+![Self-Health Dashboard](docs/screenshots/05-health.png)
 
 ---
 
